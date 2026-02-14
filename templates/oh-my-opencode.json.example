@@ -1,0 +1,31 @@
+{
+  "google_auth": false,
+  "agents": {
+    "paper-librarian-agent": {
+      "model": "openai/gpt-5.3-codex",
+      "load_skills": [
+        "paper-librarian",
+        "paper-triage"
+      ]
+    },
+    "evidence-critic-agent": {
+      "model": "openai/gpt-5.3-codex",
+      "load_skills": [
+        "evidence-critic",
+        "paper-deep-dive"
+      ]
+    },
+    "paper-sisyphus": {
+      "model": "openai/gpt-5.3-codex",
+      "description": "Paper-only main orchestrator.",
+      "load_skills": [
+        "paper-librarian",
+        "paper-triage",
+        "paper-deep-dive",
+        "evidence-critic"
+      ],
+      "prompt_append": "Always run: normalize -> retrieval -> triage -> deep-dive -> evidence audit -> recommendation. Mark weak support as [verification-needed].",
+      "color": "cyan"
+    }
+  }
+}

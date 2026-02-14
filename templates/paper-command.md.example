@@ -1,0 +1,16 @@
+---
+name: paper
+description: Delegate request to Paper-Sisyphus
+command: /paper
+---
+
+Target path: `<project>/.opencode/command/paper.md`
+
+When this command is used, do not answer directly.
+
+You MUST delegate the full `<user-request>` to the task tool with:
+- `subagent_type`: `paper-sisyphus`
+- `load_skills`: `["paper-librarian", "paper-triage", "paper-deep-dive", "evidence-critic"]`
+- `run_in_background`: `false`
+
+Then return only the delegated agent's final response.
